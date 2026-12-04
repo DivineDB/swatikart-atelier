@@ -499,7 +499,7 @@ export default function VenetianBlindsHero({
       roughness: 0.7,
       metalness: 0.05,
     });
-    const cordOffsetX = frustumWidth * 0.28;
+    const cordOffsetX = frustumWidth * (initialAspect < 0.85 ? 0.39 : 0.28);
     const cordGeo = new THREE.CylinderGeometry(
       0.012,
       0.012,
@@ -937,7 +937,7 @@ export default function VenetianBlindsHero({
         {/* Layer 0: Pure Artsy Pastel Manifesto (NO CTAs, perfectly visible through razor 89° slats) */}
         <div
           ref={revealWallRef}
-          className="absolute inset-0 z-0 bg-gradient-to-b from-[#0a090c] via-[#0e0d11] to-[#08080a] flex flex-col items-center justify-center px-10 sm:px-12 text-center pointer-events-none"
+          className="absolute inset-0 z-0 bg-gradient-to-b from-[#0a090c] via-[#0e0d11] to-[#08080a] flex flex-col items-center justify-center px-14 sm:px-12 text-center pointer-events-none"
           style={{ opacity: isOpenDefault ? 1 : 0.18 }}
         >
           {/* Hand-drawn corner studio marks & botanical sprigs framing the outer margins */}
@@ -962,28 +962,28 @@ export default function VenetianBlindsHero({
           </div>
 
           {/* Hand-drawn botanical header flourish */}
-          <BotanicalBranch className="animate-manifesto-1 w-28 sm:w-36 text-pastel-sage/50 mb-3" />
+          <BotanicalBranch className="animate-manifesto-1 w-24 sm:w-36 text-pastel-sage/50 mb-2.5 sm:mb-3" />
 
           {/* Hand-sketched artist note */}
-          <p className="animate-manifesto-2 font-script text-xl sm:text-2xl text-pastel-ochre tracking-wide mb-2">
+          <p className="animate-manifesto-2 font-script text-lg sm:text-2xl text-pastel-ochre tracking-wide mb-2 max-w-[250px] sm:max-w-none">
             Hand-painted across 24 aluminum louvers
           </p>
 
           {/* Primary Poetic Title in Cormorant Garamond (framed cleanly between the two vertical lift cords) */}
-          <h1 className="animate-manifesto-3 text-[1.75rem] sm:text-5xl lg:text-[3.35rem] font-serif text-pastel-cream font-light italic tracking-tight max-w-[260px] sm:max-w-2xl lg:max-w-[46vw] leading-[1.15] sm:leading-[1.12]">
+          <h1 className="animate-manifesto-3 text-[1.65rem] sm:text-5xl lg:text-[3.35rem] font-serif text-pastel-cream font-light italic tracking-tight max-w-[255px] sm:max-w-2xl lg:max-w-[46vw] leading-[1.15] sm:leading-[1.12]">
             Where stories unfold in color, texture &amp; pattern.
           </h1>
 
           {/* Pastel Terracotta Subtitle */}
-          <p className="animate-manifesto-4 mt-3 sm:mt-4 text-sm sm:text-xl font-serif text-pastel-terracotta/90 tracking-wide max-w-[240px] sm:max-w-xl lg:max-w-[44vw] font-normal">
+          <p className="animate-manifesto-4 mt-3 sm:mt-4 text-[13.5px] sm:text-xl font-serif text-pastel-terracotta/90 tracking-wide max-w-[245px] sm:max-w-xl lg:max-w-[44vw] font-normal">
             Transforming monumental architectural walls into living kinetic horizons.
           </p>
 
           {/* Hand-drawn wavy underline accent */}
-          <HandDrawnWiggle className="animate-manifesto-5 w-32 sm:w-56 text-pastel-terracotta/40 mt-3 sm:mt-4" />
+          <HandDrawnWiggle className="animate-manifesto-5 w-28 sm:w-56 text-pastel-terracotta/40 mt-3 sm:mt-4" />
 
           {/* Subtle studio location tag */}
-          <span className="animate-manifesto-5 mt-3 sm:mt-4 text-[9px] sm:text-[11px] font-sans font-light uppercase tracking-[0.26em] sm:tracking-[0.34em] text-pastel-ochre/80 max-w-[240px] sm:max-w-none leading-relaxed">
+          <span className="animate-manifesto-5 mt-3 sm:mt-4 text-[8.5px] sm:text-[11px] font-sans font-light uppercase tracking-[0.18em] sm:tracking-[0.34em] text-pastel-ochre/80 whitespace-nowrap">
             Swati K · Dubai, UAE · Site-Specific Murals
           </span>
         </div>

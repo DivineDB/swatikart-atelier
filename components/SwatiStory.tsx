@@ -55,9 +55,9 @@ export default function SwatiStory() {
         className="pointer-events-none absolute inset-0 w-full h-full text-pastel-cream/35 hidden md:block"
       />
 
-      {/* Mobile-only corner botanical accents (keeps portrait & text completely clear on narrow screens) */}
-      <BotanicalBranch className="md:hidden pointer-events-none absolute top-6 right-3 w-28 text-pastel-sage/25 -rotate-12" />
-      <BotanicalBranch className="md:hidden pointer-events-none absolute bottom-10 left-3 w-28 text-pastel-ochre/20 rotate-[168deg]" />
+      {/* Mobile-only corner botanical accents (flanking upper portrait margins, never overlapping text or footnote) */}
+      <BotanicalBranch className="md:hidden pointer-events-none absolute top-24 -right-6 w-24 text-pastel-sage/25 -rotate-45" />
+      <BotanicalBranch className="md:hidden pointer-events-none absolute top-44 -left-6 w-24 text-pastel-ochre/20 rotate-[135deg]" />
 
       {/* ACT 2 & 3 (1.05s+): Portrait First, Then About Copy */}
       <div className="relative z-10 max-w-5xl mx-auto">
