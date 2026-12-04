@@ -9,6 +9,41 @@
   }
 }
 
+@keyframes atelier-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes atelier-canvas-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-atelier-nav {
+  animation: atelier-fade-down 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-atelier-canvas {
+  animation: atelier-canvas-reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-atelier-nav,
+  .animate-atelier-canvas {
+    animation: none;
+  }
+}
+
 html {
   color-scheme: dark;
   scrollbar-width: thin;

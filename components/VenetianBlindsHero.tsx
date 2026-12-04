@@ -196,11 +196,24 @@ export default function VenetianBlindsHero({
     if (!container) return;
 
     const sim = simRef.current;
-    const initialRad = isOpenDefault ? MAX_TILT_RAD : 0;
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targetInitialRad = isOpenDefault ? MAX_TILT_RAD : 0;
+    const introStartRad =
+      !isOpenDefault && !prefersReducedMotion
+        ? THREE.MathUtils.degToRad(24)
+        : targetInitialRad;
+
+    sim.targetAngle = targetInitialRad;
+    sim.prevTargetAngle = introStartRad;
+    sim.waveTimer = !isOpenDefault && !prefersReducedMotion ? -0.18 : 10;
+
     for (let i = 0; i < slatCount; i++) {
-      sim.angles[i] = initialRad;
+      sim.angles[i] = introStartRad;
       sim.velocities[i] = 0;
-      sim.waveDelays[i] = 0;
+      sim.waveDelays[i] =
+        !isOpenDefault && !prefersReducedMotion ? i * 0.015 : 0;
       sim.slatArtIndices[i] = sim.artIndex;
     }
 
@@ -246,7 +259,11 @@ export default function VenetianBlindsHero({
     const hemiLight = new THREE.HemisphereLight(0xffffff, 0x141318, 0.45);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.85);
+    const targetKeyIntensity = 1.85;
+    const keyLight = new THREE.DirectionalLight(
+      0xffffff,
+      prefersReducedMotion ? targetKeyIntensity : 0.65
+    );
     keyLight.position.set(0, 8.5, 12);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -387,7 +404,7 @@ export default function VenetianBlindsHero({
       const mesh = new THREE.Mesh(geo, materials);
       const baseY = topStartY - i * slatStep;
       mesh.position.set(0, baseY, 0);
-      mesh.rotation.x = initialRad;
+      mesh.rotation.x = introStartRad;
       mesh.castShadow = true;
       mesh.receiveShadow = true;
       mesh.userData = { slatIndex: i, baseY };
@@ -648,12 +665,20 @@ export default function VenetianBlindsHero({
       keyLight.position.x += dLightX;
       keyLight.position.y += dLightY;
 
+      const dLightIntensity =
+        (targetKeyIntensity - keyLight.intensity) * 0.065;
+      if (Math.abs(dLightIntensity) > 0.001) {
+        keyLight.intensity += dLightIntensity;
+      } else {
+        keyLight.intensity = targetKeyIntensity;
+      }
+
       const cameraOrLightMoving =
         Math.abs(dCamX) +
           Math.abs(dCamY) +
           Math.abs(dLightX) +
           Math.abs(dLightY) >
-        0.00008;
+          0.00008 || Math.abs(dLightIntensity) > 0.001;
 
       const isActiveFrame =
         needsRenderFrame ||
@@ -791,7 +816,7 @@ export default function VenetianBlindsHero({
   return (
     <div className="relative w-full flex flex-col">
       {/* Distinct, High-Visibility Architectural Navbar (Separated from background artwork, NO generic pills, NO dots) */}
-      <header className="sticky top-0 inset-x-0 z-50 w-full h-16 bg-[#0e0d11]/98 border-b border-stone-800/80 px-6 sm:px-12 flex items-center justify-between shadow-2xl backdrop-blur-md">
+      <header className="animate-atelier-nav sticky top-0 inset-x-0 z-50 w-full h-16 bg-[#0e0d11]/98 border-b border-stone-800/80 px-6 sm:px-12 flex items-center justify-between shadow-2xl backdrop-blur-md">
         <a
           href="#"
           className="flex items-center gap-2.5 text-pastel-cream hover:opacity-85 transition-opacity"
@@ -866,7 +891,7 @@ export default function VenetianBlindsHero({
         {/* Layer 1: Full-Viewport 3D WebGL Venetian Blinds + Physics Canvas */}
         <div
           ref={mountRef}
-          className="absolute inset-0 z-10 cursor-grab active:cursor-grabbing touch-none"
+          className="animate-atelier-canvas absolute inset-0 z-10 cursor-grab active:cursor-grabbing touch-none"
         />
       </section>
     </div>
