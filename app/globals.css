@@ -94,7 +94,7 @@
 
 html {
   color-scheme: dark;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 3rem;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
 }

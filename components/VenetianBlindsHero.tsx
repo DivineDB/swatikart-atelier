@@ -230,7 +230,7 @@ export default function VenetianBlindsHero({
     const scene = new THREE.Scene();
 
     const width = container.clientWidth || window.innerWidth;
-    const height = container.clientHeight || (window.innerHeight - 64);
+    const height = container.clientHeight || (window.innerHeight - 48);
     const initialAspect = width / height;
 
     // 22° gallery lens gives natural 3D depth without excessive top/bottom slat flaring
@@ -320,7 +320,7 @@ export default function VenetianBlindsHero({
         if (loaded.image && loaded.image.width && loaded.image.height) {
           imageAspects[idx] = loaded.image.width / loaded.image.height;
           const currW = container.clientWidth || window.innerWidth;
-          const currH = container.clientHeight || (window.innerHeight - 64);
+          const currH = container.clientHeight || (window.innerHeight - 48);
           applyCoverUVs(targetTex, imageAspects[idx], currW / currH);
         }
         targetTex.needsUpdate = true;
@@ -381,7 +381,7 @@ export default function VenetianBlindsHero({
         if (loaded.image && loaded.image.width && loaded.image.height) {
           imageAspects[0] = loaded.image.width / loaded.image.height;
           const currW = container.clientWidth || window.innerWidth;
-          const currH = container.clientHeight || (window.innerHeight - 64);
+          const currH = container.clientHeight || (window.innerHeight - 48);
           applyCoverUVs(firstTex, imageAspects[0], currW / currH);
         }
         firstTex.needsUpdate = true;
@@ -757,7 +757,7 @@ export default function VenetianBlindsHero({
     const handleResize = () => {
       if (!container) return;
       const newW = container.clientWidth || window.innerWidth;
-      const newH = container.clientHeight || (window.innerHeight - 64);
+      const newH = container.clientHeight || (window.innerHeight - 48);
       const newAspect = newW / newH;
       camera.aspect = newAspect;
       camera.updateProjectionMatrix();
@@ -873,17 +873,17 @@ export default function VenetianBlindsHero({
   return (
     <div className="relative w-full flex flex-col">
       {/* Distinct, High-Visibility Architectural Navbar (Separated from background artwork, NO generic pills, NO dots) */}
-      <header className="animate-atelier-nav sticky top-0 inset-x-0 z-50 w-full h-16 bg-[#0e0d11] border-b border-stone-800/80 px-6 sm:px-12 flex items-center justify-between shadow-2xl">
+      <header className="animate-atelier-nav sticky top-0 inset-x-0 z-50 w-full h-12 bg-[#0e0d11] border-b border-stone-800/80 px-6 sm:px-12 flex items-center justify-between shadow-2xl">
         <a
           href="#"
-          className="flex items-center gap-2.5 text-pastel-cream hover:opacity-85 transition-opacity"
+          className="flex items-center gap-2 text-pastel-cream hover:opacity-85 transition-opacity"
         >
           <img
             src="/swatik-logo.png"
             alt="SWATIKART"
-            className="h-7 sm:h-8 w-auto object-contain"
+            className="h-5 sm:h-6 w-auto object-contain"
           />
-          <span className="font-script text-base text-pastel-terracotta tracking-normal capitalize translate-y-0.5">
+          <span className="font-script text-sm text-pastel-terracotta tracking-normal capitalize translate-y-0.5">
             atelier
           </span>
         </a>
@@ -911,7 +911,7 @@ export default function VenetianBlindsHero({
       </header>
 
       {/* Main 3D Venetian Blind Hero Viewport */}
-      <section className="relative w-full h-[calc(100vh-4rem)] min-h-[580px] overflow-hidden bg-[#0e0d11] select-none">
+      <section className="relative w-full h-[calc(100vh-3rem)] min-h-[580px] overflow-hidden bg-[#0e0d11] select-none">
         {/* Layer 0: Pure Artsy Pastel Manifesto (NO CTAs, perfectly visible through razor 89° slats) */}
         <div
           ref={revealWallRef}

@@ -16,7 +16,7 @@ export default function SmoothScroll() {
       wheelMultiplier: 0.9,
       touchMultiplier: 1.1,
       anchors: {
-        offset: -64,
+        offset: -48,
       },
     });
 
@@ -35,3 +35,4 @@ export default function SmoothScroll() {
 
   return null;
 }
+
