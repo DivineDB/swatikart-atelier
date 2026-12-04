@@ -26,7 +26,7 @@ export default function SwatiStory() {
     <section
       id="story"
       ref={sectionRef}
-      className="relative w-full min-h-[calc(100vh-3rem)] flex flex-col justify-center bg-[#111015] text-[#ece7df] py-20 sm:py-28 px-6 sm:px-12 lg:px-20 border-t border-stone-800/70 overflow-hidden select-none"
+      className="relative w-full min-h-[calc(100dvh-3rem)] flex flex-col justify-center bg-[#111015] text-[#ece7df] py-14 sm:py-28 px-6 sm:px-12 lg:px-20 border-t border-stone-800/70 overflow-hidden select-none"
     >
       {/* Tactile Painted Linen Canvas & Limewash Plaster Texture Overlay (no mix-blend-mode for 60fps scroll) */}
       <div
@@ -52,8 +52,12 @@ export default function SwatiStory() {
       <AnimatedBotanicalWall
         active={active}
         replayKey={replayKey}
-        className="pointer-events-none absolute inset-0 w-full h-full text-pastel-cream/35"
+        className="pointer-events-none absolute inset-0 w-full h-full text-pastel-cream/35 hidden md:block"
       />
+
+      {/* Mobile-only corner botanical accents (keeps portrait & text completely clear on narrow screens) */}
+      <BotanicalBranch className="md:hidden pointer-events-none absolute top-6 right-3 w-28 text-pastel-sage/25 -rotate-12" />
+      <BotanicalBranch className="md:hidden pointer-events-none absolute bottom-10 left-3 w-28 text-pastel-ochre/20 rotate-[168deg]" />
 
       {/* ACT 2 & 3 (1.05s+): Portrait First, Then About Copy */}
       <div className="relative z-10 max-w-5xl mx-auto">
@@ -63,7 +67,7 @@ export default function SwatiStory() {
           initial={{ opacity: 0, y: 12 }}
           animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: 1.0, delay: 1.35, ease: EASE }}
-          className="flex items-center justify-between pb-5 mb-14 sm:mb-20 border-b border-stone-800/50 text-xs font-sans tracking-[0.22em] uppercase text-pastel-dust"
+          className="flex items-center justify-between pb-4 sm:pb-5 mb-8 sm:mb-20 border-b border-stone-800/50 text-xs font-sans tracking-[0.22em] uppercase text-pastel-dust"
         >
           <div className="flex items-center gap-3">
             <span className="font-script text-base text-pastel-ochre normal-case tracking-normal">
@@ -71,22 +75,22 @@ export default function SwatiStory() {
             </span>
             <span className="text-pastel-cream/80">by Swati Kalani</span>
           </div>
-          <span className="hidden sm:inline font-script text-base text-pastel-sage/90 normal-case tracking-normal">
+          <span className="font-script text-sm sm:text-base text-pastel-sage/90 normal-case tracking-normal">
             Dubai, UAE
           </span>
         </motion.div>
 
         {/* Balanced, Uncrowded Layout: Intimate Portrait + Airy Editorial Copy */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* ACT 2 (1.55s): Scaled-Down, Intimate Artist Portrait */}
           <motion.div
             key={`portrait-${replayKey}`}
             initial={{ opacity: 0, y: 24 }}
             animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             transition={{ duration: 1.3, delay: 1.55, ease: EASE }}
-            className="lg:col-span-4 flex flex-col items-center lg:items-start gap-4"
+            className="lg:col-span-4 flex flex-col items-center lg:items-start gap-3 sm:gap-4"
           >
-            <div className="relative w-full max-w-[250px] sm:max-w-[270px] p-2.5 border border-stone-800/75 bg-[#141318]/90">
+            <div className="relative w-full max-w-[215px] sm:max-w-[270px] p-2 sm:p-2.5 border border-stone-800/75 bg-[#141318]/90">
               <HandDrawnCorner className="absolute top-1 left-1 w-5 h-5 text-pastel-ochre/50 pointer-events-none" />
               <HandDrawnCorner className="absolute bottom-1 right-1 w-5 h-5 text-pastel-ochre/50 pointer-events-none rotate-180" />
 

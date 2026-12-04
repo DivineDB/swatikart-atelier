@@ -788,11 +788,18 @@ export default function VenetianBlindsHero({
       }
       setHasInteracted(true);
       refreshBounds();
-      sim.isDragging = true;
       sim.pointerMoved = false;
       sim.dragStartY = e.clientY;
       sim.dragStartAngle = sim.targetAngle;
       sim.lastPointerY = e.clientY;
+
+      // On touchscreens, preserve vertical swipe-to-scroll (touch-pan-y) and use tap to toggle blinds
+      if (e.pointerType === "touch") {
+        sim.isDragging = false;
+        return;
+      }
+
+      sim.isDragging = true;
       domEl.setPointerCapture(e.pointerId);
     };
 
@@ -824,6 +831,15 @@ export default function VenetianBlindsHero({
     };
 
     const onPointerUp = (e: PointerEvent) => {
+      if (e.pointerType === "touch") {
+        const moved = Math.abs(e.clientY - sim.dragStartY) > 10;
+        if (!moved) {
+          const nextOpen = sim.targetAngle <= MAX_TILT_RAD * 0.45;
+          setMechanicalTarget(nextOpen ? MAX_TILT_RAD : 0, false);
+        }
+        return;
+      }
+
       if (!sim.isDragging) return;
       sim.isDragging = false;
       if (domEl.hasPointerCapture(e.pointerId)) {
@@ -835,6 +851,10 @@ export default function VenetianBlindsHero({
       }
     };
 
+    const onPointerCancel = () => {
+      sim.isDragging = false;
+    };
+
     const onPointerLeave = () => {
       sim.pointerX = 0;
       sim.pointerY = 0;
@@ -843,6 +863,7 @@ export default function VenetianBlindsHero({
     domEl.addEventListener("pointerdown", onPointerDown);
     domEl.addEventListener("pointermove", onPointerMove, { passive: true });
     domEl.addEventListener("pointerup", onPointerUp);
+    domEl.addEventListener("pointercancel", onPointerCancel);
     domEl.addEventListener("pointerleave", onPointerLeave, { passive: true });
 
     return () => {
@@ -855,6 +876,7 @@ export default function VenetianBlindsHero({
       domEl.removeEventListener("pointerdown", onPointerDown);
       domEl.removeEventListener("pointermove", onPointerMove);
       domEl.removeEventListener("pointerup", onPointerUp);
+      domEl.removeEventListener("pointercancel", onPointerCancel);
       domEl.removeEventListener("pointerleave", onPointerLeave);
 
       slatGeometries.forEach((g) => g.dispose());
@@ -873,7 +895,7 @@ export default function VenetianBlindsHero({
   return (
     <div className="relative w-full flex flex-col">
       {/* Distinct, High-Visibility Architectural Navbar (Separated from background artwork, NO generic pills, NO dots) */}
-      <header className="animate-atelier-nav sticky top-0 inset-x-0 z-50 w-full h-12 bg-[#0e0d11] border-b border-stone-800/80 px-6 sm:px-12 flex items-center justify-between shadow-2xl">
+      <header className="animate-atelier-nav sticky top-0 inset-x-0 z-50 w-full h-12 bg-[#0e0d11] border-b border-stone-800/80 px-5 sm:px-12 flex items-center justify-between shadow-2xl">
         <a
           href="#"
           className="flex items-center gap-2 text-pastel-cream hover:opacity-85 transition-opacity"
@@ -888,10 +910,10 @@ export default function VenetianBlindsHero({
           </span>
         </a>
 
-        <nav className="flex items-center gap-8 sm:gap-11 text-[11px] font-sans font-normal tracking-[0.3em] uppercase text-pastel-bone/85">
+        <nav className="flex items-center gap-6 sm:gap-11 text-[10px] sm:text-[11px] font-sans font-normal tracking-[0.24em] sm:tracking-[0.3em] uppercase text-pastel-bone/85">
           <a
             href="#story"
-            className="hover:text-pastel-ochre transition-colors hidden md:inline"
+            className="hover:text-pastel-ochre transition-colors"
           >
             The Atelier
           </a>
@@ -911,11 +933,11 @@ export default function VenetianBlindsHero({
       </header>
 
       {/* Main 3D Venetian Blind Hero Viewport */}
-      <section className="relative w-full h-[calc(100vh-3rem)] min-h-[580px] overflow-hidden bg-[#0e0d11] select-none">
+      <section className="relative w-full h-[calc(100dvh-3rem)] min-h-[500px] overflow-hidden bg-[#0e0d11] select-none">
         {/* Layer 0: Pure Artsy Pastel Manifesto (NO CTAs, perfectly visible through razor 89° slats) */}
         <div
           ref={revealWallRef}
-          className="absolute inset-0 z-0 bg-gradient-to-b from-[#0a090c] via-[#0e0d11] to-[#08080a] flex flex-col items-center justify-center px-6 sm:px-12 text-center pointer-events-none"
+          className="absolute inset-0 z-0 bg-gradient-to-b from-[#0a090c] via-[#0e0d11] to-[#08080a] flex flex-col items-center justify-center px-10 sm:px-12 text-center pointer-events-none"
           style={{ opacity: isOpenDefault ? 1 : 0.18 }}
         >
           {/* Hand-drawn corner studio marks & botanical sprigs framing the outer margins */}
@@ -948,20 +970,20 @@ export default function VenetianBlindsHero({
           </p>
 
           {/* Primary Poetic Title in Cormorant Garamond (framed cleanly between the two vertical lift cords) */}
-          <h1 className="animate-manifesto-3 text-3xl sm:text-5xl lg:text-[3.35rem] font-serif text-pastel-cream font-light italic tracking-tight max-w-2xl lg:max-w-[46vw] leading-[1.12]">
+          <h1 className="animate-manifesto-3 text-[1.75rem] sm:text-5xl lg:text-[3.35rem] font-serif text-pastel-cream font-light italic tracking-tight max-w-[260px] sm:max-w-2xl lg:max-w-[46vw] leading-[1.15] sm:leading-[1.12]">
             Where stories unfold in color, texture &amp; pattern.
           </h1>
 
           {/* Pastel Terracotta Subtitle */}
-          <p className="animate-manifesto-4 mt-4 text-base sm:text-xl font-serif text-pastel-terracotta/90 tracking-wide max-w-xl lg:max-w-[44vw] font-normal">
+          <p className="animate-manifesto-4 mt-3 sm:mt-4 text-sm sm:text-xl font-serif text-pastel-terracotta/90 tracking-wide max-w-[240px] sm:max-w-xl lg:max-w-[44vw] font-normal">
             Transforming monumental architectural walls into living kinetic horizons.
           </p>
 
           {/* Hand-drawn wavy underline accent */}
-          <HandDrawnWiggle className="animate-manifesto-5 w-40 sm:w-56 text-pastel-terracotta/40 mt-4" />
+          <HandDrawnWiggle className="animate-manifesto-5 w-32 sm:w-56 text-pastel-terracotta/40 mt-3 sm:mt-4" />
 
           {/* Subtle studio location tag */}
-          <span className="animate-manifesto-5 mt-4 text-[10px] sm:text-[11px] font-sans font-light uppercase tracking-[0.34em] text-pastel-ochre/80">
+          <span className="animate-manifesto-5 mt-3 sm:mt-4 text-[9px] sm:text-[11px] font-sans font-light uppercase tracking-[0.26em] sm:tracking-[0.34em] text-pastel-ochre/80 max-w-[240px] sm:max-w-none leading-relaxed">
             Swati K · Dubai, UAE · Site-Specific Murals
           </span>
         </div>
@@ -969,20 +991,21 @@ export default function VenetianBlindsHero({
         {/* Layer 1: Full-Viewport 3D WebGL Venetian Blinds + Physics Canvas */}
         <div
           ref={mountRef}
-          className="animate-atelier-canvas absolute inset-0 z-10 cursor-grab active:cursor-grabbing touch-none"
+          className="animate-atelier-canvas absolute inset-0 z-10 cursor-grab active:cursor-grabbing touch-pan-y"
         />
 
         {/* Layer 2: Subtle Gallery Discovery Cue (fades away after first click/drag) */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center justify-end pb-6 pt-16 bg-gradient-to-t from-[#09080b]/85 via-[#09080b]/35 to-transparent transition-opacity duration-700 ${
+          className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center justify-end pb-5 sm:pb-6 pt-14 sm:pt-16 bg-gradient-to-t from-[#09080b]/85 via-[#09080b]/35 to-transparent transition-opacity duration-700 ${
             hasInteracted ? "opacity-0" : "opacity-100"
           }`}
         >
-          <div className="animate-atelier-hint flex items-center gap-3 text-[10px] sm:text-[11px] font-sans font-light uppercase tracking-[0.3em] text-pastel-cream/80">
-            <span className="w-5 h-px bg-pastel-ochre/60" />
-            <span>Click or drag louvers to reveal story behind</span>
-            <span className="w-5 h-px bg-pastel-ochre/60" />
+          <div className="animate-atelier-hint flex items-center gap-2.5 sm:gap-3 px-4 text-center text-[9.5px] sm:text-[11px] font-sans font-light uppercase tracking-[0.22em] sm:tracking-[0.3em] text-pastel-cream/85">
+            <span className="w-4 sm:w-5 h-px bg-pastel-ochre/60 shrink-0" />
+            <span className="sm:hidden">Tap louvers to reveal story behind</span>
+            <span className="hidden sm:inline">Click or drag louvers to reveal story behind</span>
+            <span className="w-4 sm:w-5 h-px bg-pastel-ochre/60 shrink-0" />
           </div>
         </div>
       </section>
