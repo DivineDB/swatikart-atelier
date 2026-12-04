@@ -18,7 +18,6 @@ export default function SwatiStory() {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.18 });
 
-  const [showJournal, setShowJournal] = useState(false);
   const [replayKey, setReplayKey] = useState(0);
 
   const active = isInView || replayKey > 0;
@@ -146,36 +145,6 @@ export default function SwatiStory() {
             </p>
 
             <HandDrawnWiggle className="w-24 text-pastel-terracotta/30 my-1" />
-
-            {/* Subtle Collapsible Studio Note */}
-            <div>
-              <button
-                type="button"
-                onClick={() => setShowJournal((prev) => !prev)}
-                className="flex items-center gap-2 font-sans text-[11px] tracking-[0.2em] uppercase text-pastel-bone/60 hover:text-pastel-ochre transition-colors cursor-pointer"
-              >
-                <span className="font-sans font-light text-[11px]">
-                  {showJournal ? "[ − ]" : "[ + ]"}
-                </span>
-                <span>
-                  {showJournal ? "Close Studio Note" : "Read Studio Note"}
-                </span>
-              </button>
-
-              {showJournal && (
-                <div className="mt-4 p-5 border border-stone-800/80 bg-[#141318]/90 max-w-xl">
-                  <p className="font-sans font-light text-sm sm:text-[15px] italic text-pastel-cream/90 leading-relaxed">
-                    &ldquo;Filling up these holes today and somehow I don’t even
-                    mind them. They’re just little reminders that the biggest
-                    painting I’ve made so far was created right here, on this
-                    wall, in my home.&rdquo;
-                  </p>
-                  <span className="mt-2 block font-script text-base text-pastel-ochre">
-                    Swati Kalani, Dubai Studio
-                  </span>
-                </div>
-              )}
-            </div>
 
             {/* Minimalist Footnote */}
             <div className="pt-5 mt-2 border-t border-stone-800/50 flex flex-wrap items-center justify-between gap-4 text-[11px] font-sans tracking-wider text-pastel-dust/80">

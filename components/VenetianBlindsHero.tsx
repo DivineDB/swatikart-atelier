@@ -200,20 +200,19 @@ export default function VenetianBlindsHero({
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const targetInitialRad = isOpenDefault ? MAX_TILT_RAD : 0;
-    const introStartRad =
-      !isOpenDefault && !prefersReducedMotion
-        ? THREE.MathUtils.degToRad(24)
-        : targetInitialRad;
+    const shouldPlayIntro = !isOpenDefault && !prefersReducedMotion;
+    const introStartRad = shouldPlayIntro
+      ? THREE.MathUtils.degToRad(76)
+      : targetInitialRad;
 
-    sim.targetAngle = targetInitialRad;
+    sim.targetAngle = shouldPlayIntro ? introStartRad : targetInitialRad;
     sim.prevTargetAngle = introStartRad;
-    sim.waveTimer = !isOpenDefault && !prefersReducedMotion ? -0.18 : 10;
+    sim.waveTimer = shouldPlayIntro ? 0 : 10;
 
     for (let i = 0; i < slatCount; i++) {
       sim.angles[i] = introStartRad;
       sim.velocities[i] = 0;
-      sim.waveDelays[i] =
-        !isOpenDefault && !prefersReducedMotion ? i * 0.015 : 0;
+      sim.waveDelays[i] = shouldPlayIntro ? i * 0.026 : 0;
       sim.slatArtIndices[i] = sim.artIndex;
     }
 
@@ -262,7 +261,7 @@ export default function VenetianBlindsHero({
     const targetKeyIntensity = 1.85;
     const keyLight = new THREE.DirectionalLight(
       0xffffff,
-      prefersReducedMotion ? targetKeyIntensity : 0.65
+      prefersReducedMotion ? targetKeyIntensity : 0.55
     );
     keyLight.position.set(0, 8.5, 12);
     keyLight.castShadow = true;
@@ -328,6 +327,27 @@ export default function VenetianBlindsHero({
     sim.textures = loadedTextures;
 
     let deferredTexTimer = 0;
+    let introCloseTimer = 0;
+    let introTriggered = !shouldPlayIntro;
+
+    const triggerIntroClose = () => {
+      if (introTriggered) return;
+      introTriggered = true;
+      window.clearTimeout(introCloseTimer);
+      sim.prevTargetAngle = introStartRad;
+      sim.targetAngle = 0;
+      sim.waveTimer = 0;
+      for (let i = 0; i < slatCount; i++) {
+        sim.waveDelays[i] = i * 0.026;
+      }
+      needsRenderFrame = true;
+    };
+
+    if (shouldPlayIntro) {
+      // Safety fallback so blinds still close smoothly even on slow networks
+      introCloseTimer = window.setTimeout(triggerIntroClose, 1250);
+    }
+
     if (artworks.length > 0) {
       textureLoader.load(artworks[0].image, (loaded) => {
         const firstTex = loadedTextures[0];
@@ -340,6 +360,11 @@ export default function VenetianBlindsHero({
         }
         firstTex.needsUpdate = true;
         needsRenderFrame = true;
+
+        if (shouldPlayIntro && !introTriggered) {
+          window.clearTimeout(introCloseTimer);
+          introCloseTimer = window.setTimeout(triggerIntroClose, 380);
+        }
 
         deferredTexTimer = window.setTimeout(() => {
           for (let i = 1; i < artworks.length; i++) {
@@ -731,6 +756,10 @@ export default function VenetianBlindsHero({
     };
 
     const onPointerDown = (e: PointerEvent) => {
+      if (!introTriggered) {
+        introTriggered = true;
+        window.clearTimeout(introCloseTimer);
+      }
       refreshBounds();
       sim.isDragging = true;
       sim.pointerMoved = false;
@@ -791,6 +820,7 @@ export default function VenetianBlindsHero({
 
     return () => {
       window.clearTimeout(deferredTexTimer);
+      window.clearTimeout(introCloseTimer);
       heroObserver.disconnect();
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", handleResize);
