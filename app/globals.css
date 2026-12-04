@@ -29,6 +29,28 @@
   }
 }
 
+@keyframes atelier-manifesto-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes atelier-hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-atelier-nav {
   animation: atelier-fade-down 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -37,9 +59,35 @@
   animation: atelier-canvas-reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.animate-manifesto-1 {
+  animation: atelier-manifesto-rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+.animate-manifesto-2 {
+  animation: atelier-manifesto-rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+.animate-manifesto-3 {
+  animation: atelier-manifesto-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+.animate-manifesto-4 {
+  animation: atelier-manifesto-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+.animate-manifesto-5 {
+  animation: atelier-manifesto-rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
+}
+
+.animate-atelier-hint {
+  animation: atelier-hint-in 1s cubic-bezier(0.16, 1, 0.3, 1) 2.1s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-atelier-nav,
-  .animate-atelier-canvas {
+  .animate-atelier-canvas,
+  .animate-manifesto-1,
+  .animate-manifesto-2,
+  .animate-manifesto-3,
+  .animate-manifesto-4,
+  .animate-manifesto-5,
+  .animate-atelier-hint {
     animation: none;
   }
 }

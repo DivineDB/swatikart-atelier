@@ -113,6 +113,7 @@ export default function VenetianBlindsHero({
   const revealWallRef = useRef<HTMLDivElement | null>(null);
 
   const [, setActiveArtIndex] = useState<number>(0);
+  const [hasInteracted, setHasInteracted] = useState<boolean>(false);
 
   const simRef = useRef<{
     targetAngle: number;
@@ -345,7 +346,7 @@ export default function VenetianBlindsHero({
 
     if (shouldPlayIntro) {
       // Safety fallback so blinds still close smoothly even on slow networks
-      introCloseTimer = window.setTimeout(triggerIntroClose, 1250);
+      introCloseTimer = window.setTimeout(triggerIntroClose, 1650);
     }
 
     if (artworks.length > 0) {
@@ -363,7 +364,7 @@ export default function VenetianBlindsHero({
 
         if (shouldPlayIntro && !introTriggered) {
           window.clearTimeout(introCloseTimer);
-          introCloseTimer = window.setTimeout(triggerIntroClose, 380);
+          introCloseTimer = window.setTimeout(triggerIntroClose, 850);
         }
 
         deferredTexTimer = window.setTimeout(() => {
@@ -760,6 +761,7 @@ export default function VenetianBlindsHero({
         introTriggered = true;
         window.clearTimeout(introCloseTimer);
       }
+      setHasInteracted(true);
       refreshBounds();
       sim.isDragging = true;
       sim.pointerMoved = false;
@@ -892,28 +894,28 @@ export default function VenetianBlindsHero({
           style={{ opacity: isOpenDefault ? 1 : 0.18 }}
         >
           {/* Hand-drawn botanical header flourish */}
-          <BotanicalBranch className="w-28 sm:w-36 text-pastel-sage/50 mb-3" />
+          <BotanicalBranch className="animate-manifesto-1 w-28 sm:w-36 text-pastel-sage/50 mb-3" />
 
           {/* Hand-sketched artist note */}
-          <p className="font-script text-xl sm:text-2xl text-pastel-ochre tracking-wide mb-2">
+          <p className="animate-manifesto-2 font-script text-xl sm:text-2xl text-pastel-ochre tracking-wide mb-2">
             Hand-painted across 24 aluminum louvers
           </p>
 
           {/* Primary Poetic Title in Cormorant Garamond (framed cleanly between the two vertical lift cords) */}
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-serif text-pastel-cream font-light italic tracking-tight max-w-2xl lg:max-w-[46vw] leading-[1.12]">
+          <h1 className="animate-manifesto-3 text-3xl sm:text-5xl lg:text-[3.35rem] font-serif text-pastel-cream font-light italic tracking-tight max-w-2xl lg:max-w-[46vw] leading-[1.12]">
             Where stories unfold in color, texture &amp; pattern.
           </h1>
 
           {/* Pastel Terracotta Subtitle */}
-          <p className="mt-4 text-base sm:text-xl font-serif text-pastel-terracotta/90 tracking-wide max-w-xl lg:max-w-[44vw] font-normal">
+          <p className="animate-manifesto-4 mt-4 text-base sm:text-xl font-serif text-pastel-terracotta/90 tracking-wide max-w-xl lg:max-w-[44vw] font-normal">
             Transforming monumental architectural walls into living kinetic horizons.
           </p>
 
           {/* Hand-drawn wavy underline accent */}
-          <HandDrawnWiggle className="w-40 sm:w-56 text-pastel-terracotta/40 mt-4" />
+          <HandDrawnWiggle className="animate-manifesto-5 w-40 sm:w-56 text-pastel-terracotta/40 mt-4" />
 
           {/* Subtle studio location tag */}
-          <span className="mt-4 text-[10px] sm:text-[11px] font-sans font-light uppercase tracking-[0.34em] text-pastel-ochre/80">
+          <span className="animate-manifesto-5 mt-4 text-[10px] sm:text-[11px] font-sans font-light uppercase tracking-[0.34em] text-pastel-ochre/80">
             Swati K · Dubai, UAE · Site-Specific Murals
           </span>
         </div>
@@ -923,6 +925,20 @@ export default function VenetianBlindsHero({
           ref={mountRef}
           className="animate-atelier-canvas absolute inset-0 z-10 cursor-grab active:cursor-grabbing touch-none"
         />
+
+        {/* Layer 2: Subtle Gallery Discovery Cue (fades away after first click/drag) */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center justify-end pb-6 pt-16 bg-gradient-to-t from-[#09080b]/85 via-[#09080b]/35 to-transparent transition-opacity duration-700 ${
+            hasInteracted ? "opacity-0" : "opacity-100"
+          }`}
+        >
+          <div className="animate-atelier-hint flex items-center gap-3 text-[10px] sm:text-[11px] font-sans font-light uppercase tracking-[0.3em] text-pastel-cream/80">
+            <span className="w-5 h-px bg-pastel-ochre/60" />
+            <span>Click or drag louvers to reveal story behind</span>
+            <span className="w-5 h-px bg-pastel-ochre/60" />
+          </div>
+        </div>
       </section>
     </div>
   );
