@@ -101,6 +101,12 @@ html {
   scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
 }
 
+@media (min-width: 768px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+}
+
 /* Minimal transparent box scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;
