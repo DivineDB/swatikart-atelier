@@ -23,7 +23,7 @@ export default function HomePage() {
             </span>
           </div>
 
-          <div className="flex items-center gap-8 uppercase tracking-[0.2em] text-[11px] font-mono">
+          <div className="flex items-center gap-9 sm:gap-12 uppercase tracking-[0.28em] text-[11px] font-sans font-light text-pastel-bone/75">
             <a href="#" className="hover:text-pastel-ochre transition-colors">
               Top ↑
             </a>

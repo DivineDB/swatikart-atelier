@@ -806,7 +806,7 @@ export default function VenetianBlindsHero({
           </span>
         </a>
 
-        <nav className="flex items-center gap-5 sm:gap-7 text-xs font-serif tracking-[0.22em] uppercase text-pastel-bone/80">
+        <nav className="flex items-center gap-8 sm:gap-11 text-[11px] font-sans font-normal tracking-[0.3em] uppercase text-pastel-bone/85">
           <a
             href="#story"
             className="hover:text-pastel-ochre transition-colors hidden md:inline"

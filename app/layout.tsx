@@ -24,7 +24,7 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
-  title: "SWATIKART — Site-Specific Murals & Kinetic Artworks | Dubai, UAE",
+  title: "SWATIKART · Site-Specific Murals & Kinetic Artworks | Dubai, UAE",
   description:
     "UAE-based art studio by Swati K designing and creating site-specific murals and custom kinetic Venetian louver artworks that transform blank walls into focal points.",
 };

@@ -70,7 +70,7 @@ export default function SwatiStory() {
             <span className="font-script text-base text-pastel-ochre normal-case tracking-normal">
               the atelier
             </span>
-            <span className="text-pastel-cream/80">— Swati Kalani</span>
+            <span className="text-pastel-cream/80">by Swati Kalani</span>
           </div>
           <span className="hidden sm:inline font-script text-base text-pastel-sage/90 normal-case tracking-normal">
             Dubai, UAE
@@ -94,7 +94,7 @@ export default function SwatiStory() {
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-900 group">
                 <img
                   src="/swati-kalani.jpg"
-                  alt="Swati Kalani — Full-time Licensed Artist and Founder of SWATIKART"
+                  alt="Swati Kalani, Full-time Licensed Artist and Founder of SWATIKART"
                   className="w-full h-full object-cover object-center filter grayscale contrast-[1.04] brightness-95 group-hover:scale-[1.03] group-hover:grayscale-0 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   loading="lazy"
                   decoding="async"
@@ -138,10 +138,10 @@ export default function SwatiStory() {
               Where quiet architectural walls breathe in pigment and foliage.
             </h2>
 
-            <p className="text-[15.5px] sm:text-[16.5px] text-pastel-bone/85 font-sans font-light leading-[1.95] tracking-[0.018em] max-w-[48ch]">
+            <p className="text-[15.5px] sm:text-[16.5px] text-pastel-bone/85 font-sans font-light leading-[1.9] tracking-[0.015em] max-w-[52ch]">
               Based in the UAE and teaching at Amity University Dubai and Ajman
               University for over a decade, Swati Kalani founded SWATIKART in
-              2015—evolving from handmade Indian textiles and ceramic art into
+              2015, evolving from handmade Indian textiles and ceramic art into
               bespoke botanical murals and 24-louver kinetic canvases.
             </p>
 
@@ -154,7 +154,7 @@ export default function SwatiStory() {
                 onClick={() => setShowJournal((prev) => !prev)}
                 className="flex items-center gap-2 font-sans text-[11px] tracking-[0.2em] uppercase text-pastel-bone/60 hover:text-pastel-ochre transition-colors cursor-pointer"
               >
-                <span className="font-mono text-[11px]">
+                <span className="font-sans font-light text-[11px]">
                   {showJournal ? "[ − ]" : "[ + ]"}
                 </span>
                 <span>
@@ -171,7 +171,7 @@ export default function SwatiStory() {
                     wall, in my home.&rdquo;
                   </p>
                   <span className="mt-2 block font-script text-base text-pastel-ochre">
-                    — Swati Kalani, Dubai Studio
+                    Swati Kalani, Dubai Studio
                   </span>
                 </div>
               )}
@@ -204,7 +204,7 @@ export default function SwatiStory() {
       <button
         type="button"
         onClick={() => setReplayKey((prev) => prev + 1)}
-        className="absolute bottom-5 right-6 z-20 font-mono text-[10px] uppercase tracking-[0.2em] text-pastel-dust/45 hover:text-pastel-ochre transition-colors cursor-pointer"
+        className="absolute bottom-5 right-6 z-20 font-sans font-light text-[10px] uppercase tracking-[0.26em] text-pastel-dust/55 hover:text-pastel-ochre transition-colors cursor-pointer"
       >
         Replay Mural
       </button>
