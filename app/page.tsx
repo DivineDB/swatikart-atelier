@@ -1,0 +1,46 @@
+import VenetianBlindsHero from "@/components/VenetianBlindsHero";
+import SwatiStory from "@/components/SwatiStory";
+import { BotanicalMuralBackdrop } from "@/components/HandDrawnElements";
+
+export default function HomePage() {
+  return (
+    <main className="w-full min-h-screen bg-[#0e0d11] text-[#ece7df] selection:bg-[#dfc79b] selection:text-[#0e0d11]">
+      <VenetianBlindsHero slatCount={24} />
+      <SwatiStory />
+
+      {/* Understated Gallery Footer with Subtle Botanical Motif */}
+      <footer className="relative overflow-hidden border-t border-stone-800/80 bg-[#0a090c] py-14 px-6 sm:px-12 text-xs font-serif text-pastel-dust">
+        <BotanicalMuralBackdrop className="pointer-events-none absolute inset-0 w-full h-full text-pastel-ochre/[0.05]" />
+        <div className="relative z-10 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 text-center sm:text-left">
+            <img
+              src="/swatik-logo.png"
+              alt="SWATIKART"
+              className="h-7 w-auto object-contain mx-auto sm:mx-0 opacity-90"
+            />
+            <span className="font-script text-base text-pastel-ochre">
+              Licensed Full-Time Artist in Dubai, UAE · All Works 1:1 Hand-Painted
+            </span>
+          </div>
+
+          <div className="flex items-center gap-8 uppercase tracking-[0.2em] text-[11px] font-mono">
+            <a href="#" className="hover:text-pastel-ochre transition-colors">
+              Top ↑
+            </a>
+            <a href="#story" className="hover:text-pastel-ochre transition-colors">
+              The Atelier
+            </a>
+            <a
+              href="https://www.linkedin.com/company/swatikart/?originalSubdomain=ae"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-pastel-ochre transition-colors"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}
