@@ -18,30 +18,36 @@ export interface ArtworkItem {
 
 export const CURATED_ARTWORKS: ArtworkItem[] = [
   {
+    title: "Nocturne at the Jazz Lounge",
+    artist: "Swati Kalani · SWATIKART",
+    year: "Plate I",
+    image: "/swati-jazz-lounge.jpg",
+  },
+  {
     title: "Vase of Flowers in a Niche",
     artist: "After Jan Davidsz. de Heem",
-    year: "Plate I",
+    year: "Plate II",
     image:
       "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=1800&auto=format&fit=crop",
   },
   {
     title: "Arcadian Dusk in Umber",
     artist: "Atelier 88 Archive",
-    year: "Plate II",
+    year: "Plate III",
     image:
       "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?q=80&w=1800&auto=format&fit=crop",
   },
   {
     title: "Chromatic Impasto Study IV",
     artist: "Elena Vance",
-    year: "Plate III",
+    year: "Plate IV",
     image:
       "https://images.unsplash.com/photo-1541961017774-22349e4a1262?q=80&w=1800&auto=format&fit=crop",
   },
   {
     title: "Tempest Off the Scheldt",
     artist: "Northern Maritime Collection",
-    year: "Plate IV",
+    year: "Plate V",
     image:
       "https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?q=80&w=1800&auto=format&fit=crop",
   },
