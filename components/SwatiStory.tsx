@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import {
   AnimatedBotanicalWall,
@@ -17,10 +17,7 @@ const CANVAS_LINEN_TEX = `url("data:image/svg+xml,%3Csvg width='140' height='140
 export default function SwatiStory() {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.18 });
-
-  const [replayKey, setReplayKey] = useState(0);
-
-  const active = isInView || replayKey > 0;
+  const active = isInView;
 
   return (
     <section
@@ -51,7 +48,7 @@ export default function SwatiStory() {
       {/* ACT 1 (0.0s - 1.1s): Hand-Painted Botanical Leaves Bloom First */}
       <AnimatedBotanicalWall
         active={active}
-        replayKey={replayKey}
+        replayKey={0}
         className="pointer-events-none absolute inset-0 w-full h-full text-pastel-cream/35 hidden md:block"
       />
 
@@ -63,7 +60,6 @@ export default function SwatiStory() {
       <div className="relative z-10 max-w-5xl mx-auto">
         {/* Subtle Editorial Sub-Header */}
         <motion.div
-          key={`sub-${replayKey}`}
           initial={{ opacity: 0, y: 12 }}
           animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: 1.0, delay: 1.35, ease: EASE }}
@@ -84,7 +80,6 @@ export default function SwatiStory() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* ACT 2 (1.55s): Scaled-Down, Intimate Artist Portrait */}
           <motion.div
-            key={`portrait-${replayKey}`}
             initial={{ opacity: 0, y: 24 }}
             animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             transition={{ duration: 1.3, delay: 1.55, ease: EASE }}
@@ -124,7 +119,6 @@ export default function SwatiStory() {
 
           {/* ACT 3 (1.95s): Quiet, Airy Editorial Narrative in Clean Sans */}
           <motion.div
-            key={`copy-${replayKey}`}
             initial={{ opacity: 0, y: 22 }}
             animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
             transition={{ duration: 1.35, delay: 1.95, ease: EASE }}
@@ -172,15 +166,6 @@ export default function SwatiStory() {
           </motion.div>
         </div>
       </div>
-
-      {/* Subtle borderless replay trigger */}
-      <button
-        type="button"
-        onClick={() => setReplayKey((prev) => prev + 1)}
-        className="absolute bottom-5 right-6 z-20 font-sans font-light text-[10px] uppercase tracking-[0.26em] text-pastel-dust/55 hover:text-pastel-ochre transition-colors cursor-pointer"
-      >
-        Replay Mural
-      </button>
     </section>
   );
 }
