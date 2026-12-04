@@ -2,7 +2,12 @@
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import * as THREE from "three";
-import { BotanicalBranch, HandDrawnWiggle } from "./HandDrawnElements";
+import {
+  BotanicalBranch,
+  HandDrawnWiggle,
+  HandDrawnCorner,
+  HandDrawnAsterisk,
+} from "./HandDrawnElements";
 
 export interface ArtworkItem {
   title: string;
@@ -202,18 +207,17 @@ export default function VenetianBlindsHero({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const targetInitialRad = isOpenDefault ? MAX_TILT_RAD : 0;
     const shouldPlayIntro = !isOpenDefault && !prefersReducedMotion;
-    const introStartRad = shouldPlayIntro
-      ? THREE.MathUtils.degToRad(76)
-      : targetInitialRad;
+    const introOpenRad = THREE.MathUtils.degToRad(84);
 
-    sim.targetAngle = shouldPlayIntro ? introStartRad : targetInitialRad;
-    sim.prevTargetAngle = introStartRad;
-    sim.waveTimer = shouldPlayIntro ? 0 : 10;
+    // Beat 1: Start closed (0°) while canvas & gallery light fade in
+    sim.targetAngle = targetInitialRad;
+    sim.prevTargetAngle = targetInitialRad;
+    sim.waveTimer = 10;
 
     for (let i = 0; i < slatCount; i++) {
-      sim.angles[i] = introStartRad;
+      sim.angles[i] = targetInitialRad;
       sim.velocities[i] = 0;
-      sim.waveDelays[i] = shouldPlayIntro ? i * 0.026 : 0;
+      sim.waveDelays[i] = 0;
       sim.slatArtIndices[i] = sim.artIndex;
     }
 
@@ -328,25 +332,40 @@ export default function VenetianBlindsHero({
     sim.textures = loadedTextures;
 
     let deferredTexTimer = 0;
+    let introOpenTimer = 0;
     let introCloseTimer = 0;
-    let introTriggered = !shouldPlayIntro;
+    let introCancelled = !shouldPlayIntro;
+    let introClosed = !shouldPlayIntro;
 
     const triggerIntroClose = () => {
-      if (introTriggered) return;
-      introTriggered = true;
+      if (introCancelled || introClosed) return;
+      introClosed = true;
       window.clearTimeout(introCloseTimer);
-      sim.prevTargetAngle = introStartRad;
+      sim.prevTargetAngle = sim.angles[0] ?? introOpenRad;
       sim.targetAngle = 0;
       sim.waveTimer = 0;
       for (let i = 0; i < slatCount; i++) {
-        sim.waveDelays[i] = i * 0.026;
+        sim.waveDelays[i] = i * 0.024;
       }
       needsRenderFrame = true;
     };
 
+    const triggerIntroOpen = () => {
+      if (introCancelled || introClosed) return;
+      // Beat 2: Gently part louvers (0° → 84°) to reveal the manifesto & corner flourishes
+      sim.prevTargetAngle = sim.angles[0] ?? 0;
+      sim.targetAngle = introOpenRad;
+      sim.waveTimer = 0;
+      for (let i = 0; i < slatCount; i++) {
+        sim.waveDelays[i] = i * 0.022;
+      }
+      needsRenderFrame = true;
+      // Beat 3 fallback if texture takes longer than expected
+      introCloseTimer = window.setTimeout(triggerIntroClose, 1800);
+    };
+
     if (shouldPlayIntro) {
-      // Safety fallback so blinds still close smoothly even on slow networks
-      introCloseTimer = window.setTimeout(triggerIntroClose, 1650);
+      introOpenTimer = window.setTimeout(triggerIntroOpen, 260);
     }
 
     if (artworks.length > 0) {
@@ -362,9 +381,9 @@ export default function VenetianBlindsHero({
         firstTex.needsUpdate = true;
         needsRenderFrame = true;
 
-        if (shouldPlayIntro && !introTriggered) {
+        if (shouldPlayIntro && !introCancelled && !introClosed) {
           window.clearTimeout(introCloseTimer);
-          introCloseTimer = window.setTimeout(triggerIntroClose, 850);
+          introCloseTimer = window.setTimeout(triggerIntroClose, 1450);
         }
 
         deferredTexTimer = window.setTimeout(() => {
@@ -430,7 +449,7 @@ export default function VenetianBlindsHero({
       const mesh = new THREE.Mesh(geo, materials);
       const baseY = topStartY - i * slatStep;
       mesh.position.set(0, baseY, 0);
-      mesh.rotation.x = introStartRad;
+      mesh.rotation.x = targetInitialRad;
       mesh.castShadow = true;
       mesh.receiveShadow = true;
       mesh.userData = { slatIndex: i, baseY };
@@ -757,8 +776,9 @@ export default function VenetianBlindsHero({
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      if (!introTriggered) {
-        introTriggered = true;
+      if (!introCancelled) {
+        introCancelled = true;
+        window.clearTimeout(introOpenTimer);
         window.clearTimeout(introCloseTimer);
       }
       setHasInteracted(true);
@@ -822,6 +842,7 @@ export default function VenetianBlindsHero({
 
     return () => {
       window.clearTimeout(deferredTexTimer);
+      window.clearTimeout(introOpenTimer);
       window.clearTimeout(introCloseTimer);
       heroObserver.disconnect();
       cancelAnimationFrame(animationFrameId);
@@ -893,6 +914,27 @@ export default function VenetianBlindsHero({
           className="absolute inset-0 z-0 bg-gradient-to-b from-[#0a090c] via-[#0e0d11] to-[#08080a] flex flex-col items-center justify-center px-6 sm:px-12 text-center pointer-events-none"
           style={{ opacity: isOpenDefault ? 1 : 0.18 }}
         >
+          {/* Hand-drawn corner studio marks & botanical sprigs framing the outer margins */}
+          <div className="animate-manifesto-2 pointer-events-none absolute top-5 left-5 sm:top-8 sm:left-10 flex flex-col items-start">
+            <HandDrawnCorner className="w-6 h-6 sm:w-7 sm:h-7 text-pastel-ochre/45" />
+            <BotanicalBranch className="hidden sm:block w-24 md:w-28 text-pastel-sage/35 -rotate-12 mt-2 ml-2" />
+          </div>
+
+          <div className="animate-manifesto-2 pointer-events-none absolute top-5 right-5 sm:top-8 sm:right-10 flex flex-col items-end">
+            <HandDrawnCorner className="w-6 h-6 sm:w-7 sm:h-7 text-pastel-ochre/45 rotate-90" />
+            <HandDrawnAsterisk className="hidden sm:block w-4 h-4 text-pastel-terracotta/45 mt-3 mr-2" />
+          </div>
+
+          <div className="animate-manifesto-4 pointer-events-none absolute bottom-10 left-5 sm:bottom-12 sm:left-10 flex flex-col items-start">
+            <HandDrawnAsterisk className="hidden sm:block w-4 h-4 text-pastel-sage/40 mb-3 ml-2" />
+            <HandDrawnCorner className="w-6 h-6 sm:w-7 sm:h-7 text-pastel-ochre/45 -rotate-90" />
+          </div>
+
+          <div className="animate-manifesto-4 pointer-events-none absolute bottom-10 right-5 sm:bottom-12 sm:right-10 flex flex-col items-end">
+            <BotanicalBranch className="hidden sm:block w-24 md:w-28 text-pastel-terracotta/30 rotate-[168deg] mb-2 mr-2" />
+            <HandDrawnCorner className="w-6 h-6 sm:w-7 sm:h-7 text-pastel-ochre/45 rotate-180" />
+          </div>
+
           {/* Hand-drawn botanical header flourish */}
           <BotanicalBranch className="animate-manifesto-1 w-28 sm:w-36 text-pastel-sage/50 mb-3" />
 

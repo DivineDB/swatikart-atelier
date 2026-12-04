@@ -76,7 +76,7 @@
 }
 
 .animate-atelier-hint {
-  animation: atelier-hint-in 1s cubic-bezier(0.16, 1, 0.3, 1) 2.1s both;
+  animation: atelier-hint-in 1s cubic-bezier(0.16, 1, 0.3, 1) 2.85s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
