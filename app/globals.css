@@ -94,17 +94,9 @@
 
 html {
   color-scheme: dark;
-  scroll-behavior: smooth;
   scroll-padding-top: 4rem;
-  scroll-snap-type: y proximity;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
-}
-
-@media (min-width: 768px) {
-  html {
-    scroll-snap-type: y mandatory;
-  }
 }
 
 /* Minimal transparent box scrollbar styling */

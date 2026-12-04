@@ -771,7 +771,6 @@ export default function VenetianBlindsHero({
     };
 
     window.addEventListener("resize", handleResize, { passive: true });
-    window.addEventListener("scroll", refreshBounds, { passive: true });
 
     const updatePointerNDC = (clientX: number, clientY: number) => {
       if (cachedRect.width === 0 || cachedRect.height === 0) {
@@ -853,7 +852,6 @@ export default function VenetianBlindsHero({
       heroObserver.disconnect();
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", handleResize);
-      window.removeEventListener("scroll", refreshBounds);
       domEl.removeEventListener("pointerdown", onPointerDown);
       domEl.removeEventListener("pointermove", onPointerMove);
       domEl.removeEventListener("pointerup", onPointerUp);
@@ -875,7 +873,7 @@ export default function VenetianBlindsHero({
   return (
     <div className="relative w-full flex flex-col">
       {/* Distinct, High-Visibility Architectural Navbar (Separated from background artwork, NO generic pills, NO dots) */}
-      <header className="animate-atelier-nav sticky top-0 inset-x-0 z-50 w-full h-16 bg-[#0e0d11]/98 border-b border-stone-800/80 px-6 sm:px-12 flex items-center justify-between shadow-2xl backdrop-blur-md">
+      <header className="animate-atelier-nav sticky top-0 inset-x-0 z-50 w-full h-16 bg-[#0e0d11] border-b border-stone-800/80 px-6 sm:px-12 flex items-center justify-between shadow-2xl">
         <a
           href="#"
           className="flex items-center gap-2.5 text-pastel-cream hover:opacity-85 transition-opacity"
@@ -913,7 +911,7 @@ export default function VenetianBlindsHero({
       </header>
 
       {/* Main 3D Venetian Blind Hero Viewport */}
-      <section className="snap-start relative w-full h-[calc(100vh-4rem)] min-h-[580px] overflow-hidden bg-[#0e0d11] select-none">
+      <section className="relative w-full h-[calc(100vh-4rem)] min-h-[580px] overflow-hidden bg-[#0e0d11] select-none">
         {/* Layer 0: Pure Artsy Pastel Manifesto (NO CTAs, perfectly visible through razor 89° slats) */}
         <div
           ref={revealWallRef}

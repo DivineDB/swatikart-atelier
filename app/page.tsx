@@ -1,15 +1,17 @@
 import VenetianBlindsHero from "@/components/VenetianBlindsHero";
 import SwatiStory from "@/components/SwatiStory";
+import SmoothScroll from "@/components/SmoothScroll";
 import { BotanicalMuralBackdrop } from "@/components/HandDrawnElements";
 
 export default function HomePage() {
   return (
     <main className="w-full min-h-screen bg-[#0e0d11] text-[#ece7df] selection:bg-[#dfc79b] selection:text-[#0e0d11]">
+      <SmoothScroll />
       <VenetianBlindsHero slatCount={24} />
       <SwatiStory />
 
       {/* Understated Gallery Footer with Subtle Botanical Motif */}
-      <footer className="snap-end relative overflow-hidden border-t border-stone-800/80 bg-[#0a090c] py-14 px-6 sm:px-12 text-xs font-serif text-pastel-dust">
+      <footer className="relative overflow-hidden border-t border-stone-800/80 bg-[#0a090c] py-14 px-6 sm:px-12 text-xs font-serif text-pastel-dust">
         <BotanicalMuralBackdrop className="pointer-events-none absolute inset-0 w-full h-full text-pastel-ochre/[0.05]" />
         <div className="relative z-10 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 text-center sm:text-left">
