@@ -26,7 +26,7 @@ export default function SwatiStory() {
     <section
       id="story"
       ref={sectionRef}
-      className="relative w-full bg-[#111015] text-[#ece7df] py-28 sm:py-36 px-6 sm:px-12 lg:px-20 border-t border-stone-800/70 overflow-hidden select-none"
+      className="snap-start relative w-full min-h-[calc(100vh-4rem)] flex flex-col justify-center bg-[#111015] text-[#ece7df] py-20 sm:py-28 px-6 sm:px-12 lg:px-20 border-t border-stone-800/70 overflow-hidden select-none"
     >
       {/* Tactile Painted Linen Canvas & Limewash Plaster Texture Overlay */}
       <div

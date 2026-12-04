@@ -907,7 +907,7 @@ export default function VenetianBlindsHero({
       </header>
 
       {/* Main 3D Venetian Blind Hero Viewport */}
-      <section className="relative w-full h-[calc(100vh-4rem)] min-h-[580px] overflow-hidden bg-[#0e0d11] select-none">
+      <section className="snap-start relative w-full h-[calc(100vh-4rem)] min-h-[580px] overflow-hidden bg-[#0e0d11] select-none">
         {/* Layer 0: Pure Artsy Pastel Manifesto (NO CTAs, perfectly visible through razor 89° slats) */}
         <div
           ref={revealWallRef}
